@@ -1,0 +1,190 @@
+/* ===============================
+   RESET & BASE
+================================ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at center, #1a1a1a 0%, #000 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===============================
+   MERRY CHRISTMAS TEXT
+================================ */
+.message {
+  color: #fff;
+  font-size: 3rem;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  margin-bottom: 50px;
+  text-shadow: 0 0 10px #fff, 0 0 20px #ff0000;
+  opacity: 0;
+  animation: fadeIn 3s ease-in forwards;
+  z-index: 5;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===============================
+   FIXED SNOWFALL (FULL SCREEN)
+================================ */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.snow::before {
+  content: "";
+  position: absolute;
+  top: -100vh;
+  left: 0;
+  width: 100vw;
+  height: 200vh;
+  background-image: 
+    radial-gradient(3px 3px at 10% 10%, white, transparent),
+    radial-gradient(2px 2px at 30% 40%, white, transparent),
+    radial-gradient(4px 4px at 50% 20%, white, transparent),
+    radial-gradient(2px 2px at 70% 60%, white, transparent),
+    radial-gradient(3px 3px at 90% 80%, white, transparent),
+    radial-gradient(2px 2px at 15% 85%, white, transparent),
+    radial-gradient(3px 3px at 85% 15%, white, transparent);
+  background-size: 400px 400px;
+  opacity: 0.4;
+  animation: snowfall 15s linear infinite;
+}
+
+@keyframes snowfall {
+  from { transform: translateY(0); }
+  to { transform: translateY(100vh); }
+}
+
+/* ===============================
+   TREE STRUCTURE
+================================ */
+.tree-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.tree {
+  position: relative;
+  width: 320px;
+  height: 380px;
+  list-style: none;
+}
+
+/* The Star */
+.tree::before {
+  content: "★";
+  position: absolute;
+  top: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 50px;
+  color: gold;
+  z-index: 10;
+  text-shadow: 0 0 15px gold, 0 0 30px white;
+  animation: starGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes starGlow {
+  from { transform: translateX(-50%) scale(1); text-shadow: 0 0 10px gold; }
+  to { transform: translateX(-50%) scale(1.1); text-shadow: 0 0 30px gold, 0 0 50px orange; }
+}
+
+/* Tree Strings */
+.tree li {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 350px;
+  background: linear-gradient(rgba(46, 204, 113, 0), rgba(46, 204, 113, 0.7));
+  transform-origin: top center;
+  transform: rotate(var(--r));
+  animation: swing 6s ease-in-out infinite;
+}
+
+/* Bulbs/Lights */
+.tree li::before {
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  box-shadow:
+    0 40px #ff3131,
+    0 90px #fffb00,
+    0 140px #22ff00,
+    0 190px #2be4ff,
+    0 240px #ff3131,
+    0 290px #fffb00;
+  animation: twinkle 1.5s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.6; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.8) drop-shadow(0 0 10px white); }
+}
+
+/* Dynamic Angles */
+.tree li:nth-child(1)  { --r: -30deg; }
+.tree li:nth-child(2)  { --r: -24deg; }
+.tree li:nth-child(3)  { --r: -18deg; }
+.tree li:nth-child(4)  { --r: -12deg; }
+.tree li:nth-child(5)  { --r: -6deg; }
+.tree li:nth-child(6)  { --r: 0deg; }
+.tree li:nth-child(7)  { --r: 6deg; }
+.tree li:nth-child(8)  { --r: 12deg; }
+.tree li:nth-child(9)  { --r: 18deg; }
+.tree li:nth-child(10) { --r: 24deg; }
+.tree li:nth-child(11) { --r: 30deg; }
+
+@keyframes swing {
+  0%, 100% { transform: rotate(var(--r)); }
+  50% { transform: rotate(calc(var(--r) + 2deg)); }
+}
+
+/* Trunk & Glow */
+.trunk {
+  width: 35px;
+  height: 45px;
+  background: linear-gradient(to right, #4e342e, #6d4c41);
+  border-radius: 4px;
+  margin-top: -30px;
+}
+
+.ground-glow {
+  position: absolute;
+  bottom: -20px;
+  width: 200px;
+  height: 40px;
+  background: radial-gradient(ellipse, rgba(46, 204, 113, 0.2), transparent);
+  filter: blur(10px);
+}
+
+/* Responsive Scaling */
+@media (max-width: 600px) {
+  .message { font-size: 1.8rem; }
+  .tree-container { transform: scale(0.7); }
+}
